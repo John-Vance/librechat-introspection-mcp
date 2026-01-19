@@ -1,0 +1,36 @@
+[Unit]
+Description=LibreChat Introspection MCP Server
+Documentation=https://github.com/John-Vance/librechat-introspection-mcp
+After=network.target
+
+[Service]
+Type=simple
+User=john
+Group=john
+WorkingDirectory=/opt/mcp-servers/introspection
+ExecStart=/opt/mcp-servers/introspection/venv/bin/python server.py
+
+# Environment variables - adjust these for your setup
+Environment="MONGO_URI=mongodb://your-librechat-host:27017"
+Environment="MONGO_DATABASE=LibreChat"
+Environment="PRESET_TITLE=Folly"
+Environment="MCP_HOST=0.0.0.0"
+Environment="MCP_PORT=8085"
+
+# Restart on failure
+Restart=always
+RestartSec=5
+
+# Security hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mcp-introspection
+
+[Install]
+WantedBy=multi-user.target
